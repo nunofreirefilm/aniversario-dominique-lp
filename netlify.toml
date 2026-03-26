@@ -11,6 +11,13 @@
 [images]
   remote_images = ["https://.*"]
 
+# Redirect Root para Pagina Principal (Encurtar Link)
+[[redirects]]
+  from = "/"
+  to = "/aniversario-dominique/"
+  status = 301
+  force = true
+
 # Redirect www → apex
 [[redirects]]
   from = "https://www.example.com/*"
