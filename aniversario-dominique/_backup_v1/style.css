@@ -1,0 +1,429 @@
+/* =========================================
+   VARIÁVEIS DE TEMA (Mermaid Princess)
+   ========================================= */
+:root {
+    /* Cores Premium / Marinho / Mágico */
+    --color-ocean: #0F2537;       /* Azul Escuro Profundo */
+    --color-teal: #2D656D;        /* Verde Água Escuro */
+    --color-coral: #EAAEA3;       /* Rosa/Coral Acetinado */
+    --color-pearl: #F8F9F9;       /* Branco Pérola / Fundo Claro */
+    --color-sand: #DBC2AB;        /* Areia / Dourado Suave */
+    --color-white: #FFFFFF;
+    --color-text: #2A363B;        /* Texto Principal */
+    --color-text-light: #6B7B83;  /* Texto Secundário */
+    
+    /* Tipografia */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    
+    /* Espaçamentos e Medidas */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    --border-radius: 12px;
+    --border-radius-lg: 24px;
+    
+    /* Sombras Elevadas Premium */
+    --shadow-soft: 0 10px 30px rgba(15, 37, 55, 0.08);
+    --shadow-hover: 0 15px 40px rgba(45, 101, 109, 0.15);
+}
+
+/* =========================================
+   RESET E CONFIGURAÇÕES GLOBAIS
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-ocean);
+}
+
+p {
+    margin-bottom: var(--spacing-sm);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.text-center { text-align: center; }
+.mt-5 { margin-top: 3rem; }
+.mb-4 { margin-bottom: 2rem; }
+.bg-light { background-color: var(--color-pearl); }
+
+.section-padding {
+    padding: var(--spacing-xl) 0;
+}
+
+/* =========================================
+   TIPOGRAFIA E PADRÕES
+   ========================================= */
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: var(--spacing-md);
+    position: relative;
+    display: inline-block;
+}
+
+/* Detalhe de luxo sutil abaixo dos títulos principais */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: var(--color-sand);
+    border-radius: 2px;
+}
+
+.section-text {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: var(--color-text-light);
+    max-width: 700px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* =========================================
+   BOTÕES (CTA)
+   ========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-primary {
+    background-color: var(--color-teal);
+    color: var(--color-white);
+    box-shadow: 0 8px 20px rgba(45, 101, 109, 0.2);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--color-ocean);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border-radius: 50px;
+}
+
+.btn-primary:hover {
+    color: var(--color-white);
+    box-shadow: 0 12px 25px rgba(15, 37, 55, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-primary:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.btn-large {
+    padding: 1.25rem 3.5rem;
+    font-size: 1.05rem;
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 var(--spacing-sm);
+    /* Sem animação de entrada no hero container/content para evitar CLS e seguir regra */
+}
+
+.hero-image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%; /* Ajuste fino pra princesa */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradiente suave e profundo pra garantir legibilidade do branco */
+    background: linear-gradient(
+        to bottom,
+        rgba(15, 37, 55, 0.3) 0%,
+        rgba(15, 37, 55, 0.7) 100%
+    );
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    max-width: 800px;
+    z-index: 10;
+    color: var(--color-white);
+    padding-top: 10vh; /* Push pra baixo, centralizando oticamente */
+}
+
+.hero-kicker {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-sand);
+    margin-bottom: var(--spacing-md);
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--color-white);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.1;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    font-weight: 300;
+    margin-bottom: var(--spacing-lg);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.95;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   EXPERIÊNCIA
+   ========================================= */
+.experience {
+    background-color: var(--color-white);
+    position: relative;
+}
+
+.experience::before {
+    /* Detalhe lúdico: ondinha abstrata ou reflexo sutil (CSS puro) */
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: radial-gradient(ellipse at bottom, rgba(45, 101, 109, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* =========================================
+   GALERIA MAGNÍFICA
+   ========================================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-sm);
+    grid-auto-rows: 250px;
+    grid-auto-flow: dense;
+    margin-top: var(--spacing-xl);
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.5s ease;
+    cursor: pointer;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Lógica de grid masonry em CSS */
+.item-large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.item-tall {
+    grid-row: span 2;
+}
+
+.item-wide {
+    grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        grid-auto-rows: 200px;
+        gap: 10px;
+    }
+    .item-large { grid-column: span 1; grid-row: span 1; }
+    .item-tall { grid-row: span 1; }
+    .item-wide { grid-column: span 1; }
+}
+
+.soft-text {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    font-style: italic;
+}
+
+/* =========================================
+   POSICIONAMENTO DARK
+   ========================================= */
+.dark-section {
+    background-color: var(--color-ocean);
+    color: var(--color-white);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito Lúdico Sereia/Água no Fundo */
+.dark-section::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at center, rgba(45, 101, 109, 0.4) 0%, transparent 60%);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.positioning-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+}
+
+.quote-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--color-white);
+    font-weight: 400;
+    line-height: 1.3;
+    font-style: italic;
+    margin-bottom: var(--spacing-sm);
+}
+
+.quote-title::before, .quote-title::after {
+    color: var(--color-sand);
+    opacity: 0.6;
+}
+
+.quote-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-sand);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 300;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.site-footer {
+    padding: var(--spacing-md) 0;
+    background-color: var(--color-white);
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Animações e Scrollbar (Premium feel) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-pearl);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-teal);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ocean);
+}

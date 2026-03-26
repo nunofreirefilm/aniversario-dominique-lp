@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversário Dominique | A Princesa Sereia</title>
+    <meta name="description" content="Uma celebração encantadora, cheia de magia, detalhes e memórias inesquecíveis.">
+    
+    <!-- Preconnect for Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-image-container">
+            <!-- Usando a foto de detalhes/decoração pro hero, eager load -->
+            <img src="/.netlify/images?url=/images/DSC06586.jpg&w=1920&q=80" alt="Decoração - Princesa Sereia" class="hero-img" loading="eager" width="1920" height="1080">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <span class="hero-kicker">✨ Celebração Mágica</span>
+            <h1 class="hero-title">O dia em que a Dominique virou uma princesa sereia&hellip;</h1>
+            <p class="hero-subtitle">Uma celebração encantadora, cheia de magia, detalhes e memórias inesquecíveis.</p>
+            <a href="#retrato" class="btn btn-primary">Acessar as fotos</a>
+        </div>
+    </section>
+
+    <!-- Retrato da Família (Destaque Principal) -->
+    <section class="family-portrait" id="retrato">
+        <div class="container text-center">
+            <div class="portrait-wrapper" data-aos="fade-up">
+                <img src="/.netlify/images?url=/images/DSC06595.jpg&w=1200&q=80" alt="Família" class="portrait-img" loading="lazy">
+            </div>
+            <p class="portrait-caption" data-aos="fade-up" data-aos-delay="100">O amor que transborda em cada detalhe.</p>
+        </div>
+    </section>
+
+    <!-- Experiência Section -->
+    <section class="experience section-padding" id="experiencia">
+        <div class="container text-center">
+            <h2 class="section-title" data-aos="fade-up">Mais do que uma festa&hellip;</h2>
+            <p class="section-text" data-aos="fade-up" data-aos-delay="100">
+                foi um dia cuidadosamente preparado para celebrar a infância, os sonhos e a alegria. Cada detalhe contou uma história. E cada registro guarda um pedacinho desse momento.
+            </p>
+        </div>
+    </section>
+
+    <!-- Galeria (Prévia) Section -->
+    <section class="gallery section-padding bg-light" id="galeria">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Alguns momentos desse dia especial&hellip;</h2>
+            
+            <div class="gallery-grid">
+                <!-- Foto 1 -->
+                <div class="gallery-item">
+                    <img src="/.netlify/images?url=/images/DSC06420.jpg&w=1200&q=80" alt="Momento festa Dominique 1" loading="lazy">
+                </div>
+                <!-- Foto 2 -->
+                <div class="gallery-item">
+                    <img src="/.netlify/images?url=/images/DSC06445.jpg&w=1200&q=80" alt="Momento festa Dominique 2" loading="lazy">
+                </div>
+                <!-- Foto 3 -->
+                <div class="gallery-item">
+                    <img src="/.netlify/images?url=/images/DSC06461.jpg&w=1200&q=80" alt="Momento festa Dominique 3" loading="lazy">
+                </div>
+                <!-- Foto 4 -->
+                <div class="gallery-item">
+                    <img src="/.netlify/images?url=/images/DSC06500.jpg&w=1200&q=80" alt="Momento festa Dominique 4" loading="lazy">
+                </div>
+                <!-- Foto 5 (Detalhes Decoração/Outros) -->
+                <div class="gallery-item">
+                    <img src="/.netlify/images?url=/images/DSC06586.jpg&w=1200&q=80" alt="Detalhe festa Dominique" loading="lazy">
+                </div>
+            </div>
+            
+            <div class="gallery-action text-center mt-5" data-aos="fade-up">
+                 <!-- Botão sutil para indicar mais fotos -->
+                 <p class="soft-text">Exibindo uma pequena prévia. Role para continuar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Posicionamento Section -->
+    <section class="positioning section-padding dark-section" id="posicionamento">
+        <div class="container text-center positioning-content" data-aos="zoom-in" data-aos-duration="1000">
+            <h2 class="quote-title">"Fotografar é eternizar o que o tempo não repete."</h2>
+            <p class="quote-subtitle">Porque festas passam… mas as memórias permanecem.</p>
+        </div>
+    </section>
+
+    <!-- CTA Final Section -->
+    <section class="final-cta section-padding text-center" id="cta">
+        <div class="container" data-aos="fade-up">
+            <h2 class="section-title">O álbum completo já está disponível.</h2>
+            <p class="section-text mb-4">Reviva toda a magia e cada sorriso deste fundo do mar inesquecível.</p>
+            <a href="#" class="btn btn-primary btn-large">Ver álbum completo</a>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container text-center">
+            <p>Com carinho, as memórias de Dominique ✨</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializa AOS com a configuração obrigatória
+        AOS.init({
+            disableMutationObserver: true,
+            once: true,
+            offset: 50,
+            duration: 800,
+            easing: 'ease-out-cubic'
+        });
+    </script>
+</body>
+</html>
